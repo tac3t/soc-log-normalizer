@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "soc-log-normalizer"
+version = "0.1.0"
+description = "Deterministic, offline CLI that normalizes JSON, JSONL, and Linux SSH security events."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["security", "soc", "log-normalization", "siem", "jsonl", "linux", "ssh"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Topic :: System :: Logging",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pydantic>=2.14,<3",
+  "typer>=0.29,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.20,<2",
+  "pytest>=8.4,<9",
+  "ruff>=0.17,<1",
+]
+
+[project.scripts]
+soc-normalizer = "soc_normalizer.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/soc_normalizer"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/soc_normalizer"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true

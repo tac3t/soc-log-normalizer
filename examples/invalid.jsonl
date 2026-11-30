@@ -1,0 +1,5 @@
+{"timestamp":"2026-05-01T13:00:00Z","source":"auth-service","message":"Synthetic valid record before malformed input"}
+{"timestamp": "2026-05-01T13:00:05Z", "source": "auth-service", "message": "Synthetic malformed line"
+[1, 2, 3]
+{"timestamp":"not-a-timestamp","source":"legacy-app","message":"Synthetic record with an invalid timestamp"}
+{"timestamp":"2026-05-01T13:00:10Z","source":"auth-service","message":"Synthetic valid record after malformed input"}

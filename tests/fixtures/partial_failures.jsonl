@@ -1,0 +1,5 @@
+{"timestamp":"2026-05-01T12:10:00Z","source":"auth-service","message":"Synthetic valid record before errors"}
+{"timestamp": "2026-05-01T12:11:00Z", "source": "auth-service", "message": "synthetic-do-not-leak-marker"
+null
+{"timestamp":"not-a-timestamp","source":"legacy-app","message":"Synthetic record with an invalid timestamp"}
+{"timestamp":"2026-05-01T12:12:00Z","source":"auth-service","message":"Synthetic valid record after errors"}

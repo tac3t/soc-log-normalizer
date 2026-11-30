@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-05-01T14:30:00+02:00",
+  "source": "auth-service",
+  "category": "authentication",
+  "action": "login",
+  "outcome": "success",
+  "severity": "low",
+  "source_ip": "192.0.2.10",
+  "username": "alice",
+  "hostname": "web-01",
+  "message": "Synthetic user alice authenticated from a documentation address",
+  "custom_field": {
+    "retention_days": 30,
+    "tags": ["synthetic", "auth"]
+  }
+}

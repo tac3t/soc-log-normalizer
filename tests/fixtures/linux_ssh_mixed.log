@@ -1,0 +1,6 @@
+May  1 12:01:00 web-03 sshd[3001]: Accepted password for frank from 192.0.2.55 port 60001 ssh2
+May  1 12:01:05 web-03 cron[3002]: (root) CMD (synthetic job)
+this is not a syslog auth line
+May  1 12:01:10 web-03 sshd[3003]: Failed password for grace from hostname.example port 60002 ssh2
+May  1 12:01:15 web-03 sshd[3004]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.99 user=heidi
+May  1 12:01:20 web-03 sshd[3005]: Accepted password for ivan from 203.0.113.88 port 60003 ssh2

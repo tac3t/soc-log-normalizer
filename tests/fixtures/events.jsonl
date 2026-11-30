@@ -1,0 +1,5 @@
+{"timestamp":"2026-05-01T12:00:00Z","source":"auth-service","category":"authentication","action":"login","outcome":"success","severity":"low","source_ip":"192.0.2.10","username":"alice","hostname":"web-01","message":"Synthetic successful authentication"}
+{"timestamp":"2026-05-01T12:00:05Z","source":"auth-service","category":"authentication","action":"login","outcome":"failure","severity":"high","source_ip":"198.51.100.23","username":"bob","hostname":"web-02","message":"Synthetic repeated failed authentication for bob"}
+
+{"timestamp":"2026-05-01T12:00:10Z","source":"web-server","category":"http_request","action":"GET /login","outcome":"success","severity":"info","source_ip":"203.0.113.9","hostname":"web-03","message":"Synthetic HTTP request completed"}
+{"timestamp":"2026-05-01T12:00:15Z","source":"edge-firewall","category":"network_connection","action":"block","outcome":"blocked","severity":"medium","source_ip":"203.0.113.50","destination_ip":"192.0.2.80","hostname":"fw-01","message":"Synthetic inbound SSH connection blocked"}

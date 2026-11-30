@@ -1,0 +1,2 @@
+{"@timestamp":"2026-05-01T12:00:00Z","log_source":"auth-service","event_category":"authentication","event_action":"login","result":"success","level":"low","src.ip":"192.0.2.10","dst.ip":"2001:0db8::1","user.name":"alice","host.name":"web-01","msg":"Synthetic alternate-alias record"}
+{"timestamp":"2026-05-01T12:00:01Z","source":"auth-service","category":"authentication","action":"login","outcome":"success","severity":"low","src":{"ip":"198.51.100.23"},"user":{"name":"bob"},"host":{"name":"web-02"},"message":"Synthetic nested-alias record"}

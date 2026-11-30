@@ -1,0 +1,30 @@
+[
+  {
+    "@timestamp": "2026-05-01T12:00:00Z",
+    "log_source": "auth-service",
+    "event_category": "authentication",
+    "event_action": "login",
+    "result": "failure",
+    "level": "medium",
+    "src.ip": "198.51.100.23",
+    "user.name": "bob",
+    "host.name": "web-02",
+    "message": "Synthetic failed login for bob"
+  },
+  {
+    "event_time": "2026-05-01T12:01:00Z",
+    "product": "web-server",
+    "event_type": "http_request",
+    "action": "GET /admin",
+    "outcome": "denied",
+    "severity": "high",
+    "source_ip": "203.0.113.9",
+    "destination_ip": "192.0.2.80",
+    "message": "Synthetic request to /admin returned 403"
+  },
+  {
+    "message": "Synthetic event with no timestamp and unknown fields",
+    "synthetic_tenant": "example",
+    "custom": {"nested": true}
+  }
+]

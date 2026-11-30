@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project and development tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          python -m pip check
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Check formatting
+        run: ruff format --check .
+
+      - name: Type check
+        run: mypy
+
+      - name: Test
+        run: pytest -q
+
+      - name: CLI smoke test
+        run: |
+          soc-normalizer --version
+          soc-normalizer normalize examples/sample.jsonl \
+            --format jsonl \
+            --output "$RUNNER_TEMP/normalized.jsonl" \
+            --errors "$RUNNER_TEMP/errors.jsonl"
+          test "$(wc -l < "$RUNNER_TEMP/normalized.jsonl")" -eq 5
+          test ! -s "$RUNNER_TEMP/errors.jsonl"
+
+      - name: Linux SSH adapter smoke test
+        run: |
+          soc-normalizer normalize examples/linux-ssh-auth.log \
+            --format linux-ssh \
+            --year 2026 \
+            --timezone UTC \
+            --output "$RUNNER_TEMP/linux-ssh.jsonl" \
+            --errors "$RUNNER_TEMP/linux-ssh-errors.jsonl"
+          test "$(wc -l < "$RUNNER_TEMP/linux-ssh.jsonl")" -eq 5
+          test ! -s "$RUNNER_TEMP/linux-ssh-errors.jsonl"

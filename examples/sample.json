@@ -1,0 +1,31 @@
+[
+  {
+    "timestamp": "2026-05-01T12:05:00Z",
+    "source": "billing-api",
+    "category": "api_access",
+    "action": "read_invoice",
+    "outcome": "success",
+    "severity": "info",
+    "source_ip": "192.0.2.44",
+    "username": "service-account",
+    "hostname": "api-01",
+    "message": "Synthetic invoice read request completed"
+  },
+  {
+    "timestamp": "2026-05-01T12:06:00Z",
+    "source": "legacy-app",
+    "message": "Synthetic minimal event with unknown fields",
+    "synthetic_tenant": "example-tenant",
+    "custom": {"nested": true, "values": [1, 2, 3]}
+  },
+  {
+    "timestamp": "2026-05-01T12:07:00",
+    "source": "legacy-app",
+    "message": "Synthetic event with a naive timestamp"
+  },
+  {
+    "timestamp": "yesterday",
+    "source": "legacy-app",
+    "message": "Synthetic event with an invalid timestamp"
+  }
+]
