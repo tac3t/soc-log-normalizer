@@ -4,12 +4,27 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from typer.testing import CliRunner
 
 from soc_normalizer.cli import app
+
+_ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
+
+class _CliResult(NamedTuple):
+    """Decoded CLI result with terminal color codes removed for assertions."""
+
+    exit_code: int
+    stdout: str
+    stderr: str
+
+
+def _strip_ansi(text: str) -> str:
+    return _ANSI_ESCAPE.sub("", text)
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -22,8 +37,13 @@ def _summary_value(stdout: str, key: str) -> str:
     return line[len(prefix) :].strip()
 
 
-def _invoke(runner: CliRunner, *args: str) -> Any:
-    return runner.invoke(app, list(args))
+def _invoke(runner: CliRunner, *args: str) -> _CliResult:
+    result = runner.invoke(app, list(args))
+    return _CliResult(
+        exit_code=result.exit_code,
+        stdout=_strip_ansi(result.stdout),
+        stderr=_strip_ansi(result.stderr),
+    )
 
 
 def test_help_lists_normalize_command(cli_runner: CliRunner) -> None:
